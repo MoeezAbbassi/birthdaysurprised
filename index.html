@@ -1240,18 +1240,189 @@
       
     }
     @media screen and (max-width: 767px) {
-      body {
-        height: auto !important;
-        min-height: 100% !important;
-        overflow-y: auto !important;
-        overscroll-behavior: auto !important;
-    }
-      #app {
-        position: relative !important;
-        min-height: 100dvh !important;
-        height: auto !important;
-        inset: auto !important;
-     }
+        html,
+  body {
+    width: 100%;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: auto !important;
+  }
+
+  body {
+    position: relative;
+  }
+
+  #app {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 100dvh;
+    overflow: visible !important;
+  }
+
+  /* Top navigation */
+  .top {
+    flex: none;
+    height: auto !important;
+    min-height: 54px;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* Screen container */
+  #screens {
+    flex: none !important;
+    position: relative !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Individual screens */
+  .scr {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto !important;
+    min-height: calc(100dvh - 110px);
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 30px 18px;
+    gap: 16px;
+  }
+
+  .scr:not(.on) {
+    display: none !important;
+  }
+
+  .scr.on {
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Bottom button */
+  .cta {
+    flex: none;
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    padding: 12px 20px calc(22px + env(safe-area-inset-bottom));
+  }
+
+  /* Carousels */
+  .car {
+    height: min(50dvh, 430px);
+    min-height: 280px;
+  }
+
+  .car.wcar {
+    height: min(36dvh, 290px);
+    min-height: 220px;
+  }
+
+  /* Cake */
+  .stage {
+    height: auto;
+    width: min(88vw, 340px);
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Letter */
+  .letter {
+    max-height: none !important;
+    height: auto !important;
+    overflow-y: visible !important;
+    width: 100%;
+  }
+
+  /* Timeline */
+  .tl {
+    height: auto !important;
+  }
+
+  /* Constellation */
+  #starCv {
+    max-height: none;
+  }
+
+  /* Gift */
+  .gift {
+    flex-shrink: 0;
+  }
+
+  .secret {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  /* Rose section */
+  .rosecv {
+    position: relative;
+    min-height: 300px;
+    height: auto !important;
+  }
+
+  .rosetop {
+    position: relative;
+    top: auto;
+  }
+
+  .rosebot {
+    position: relative;
+    bottom: auto;
+    margin-top: 20px;
+  }
+
+  /* Balloon section */
+  .sky {
+    height: auto !important;
+    min-height: 300px;
+  }
+
+  /* Toast */
+  .toast {
+    height: auto !important;
+    min-height: 96px;
+    padding: 10px 0;
+  }
+
+  /* Cards */
+  .cards {
+    height: auto !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lc {
+    height: auto;
+  }
+
+  /* Promises */
+  .pl {
+    height: auto !important;
+  }
+
+  /* Background canvas */
+  canvas#bg,
+  canvas#fx {
+    position: fixed;
+    pointer-events: none;
+  }
+
+  /* Prevent content clipping */
+  * {
+    max-height: none;
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
     }
   </style>
 </head>
